@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Spec } from "../../src/spec/schema.js";
+import { OwnerTypeEnum, PermissionTypeEnum, ResourceTypeEnum } from "@camunda8/orchestration-cluster-api";
+import { OwnerType, PermissionType, ResourceType, Spec } from "../../src/spec/schema.js";
 
 const base = {
   tenants: [],
@@ -10,6 +11,26 @@ const base = {
 };
 
 describe("Spec schema", () => {
+  it("matches all authorization enums in the pinned Camunda SDK", () => {
+    expect(OwnerType.options).toEqual(Object.values(OwnerTypeEnum));
+    expect(ResourceType.options).toEqual(Object.values(ResourceTypeEnum));
+    expect(PermissionType.options).toEqual(Object.values(PermissionTypeEnum));
+  });
+
+  it.each([
+    ["BACKUP", ["CREATE", "READ", "DELETE", "RESTORE"]],
+    ["EXPORTER", ["READ", "UPDATE"]],
+    ["PROBE", ["READ"]],
+    ["SECRET", ["CREATE", "READ", "UPDATE", "DELETE", "REVEAL"]],
+    ["BATCH", ["CREATE_BATCH_OPERATION_SUSPEND_PROCESS_INSTANCE", "CREATE_BATCH_OPERATION_UPDATE_JOB"]],
+    ["PROCESS_DEFINITION", ["SUSPEND_PROCESS_DEFINITION", "SUSPEND_PROCESS_INSTANCE"]],
+    ["USER_TASK", ["ANSWER", "PAUSE"]],
+  ])("accepts Camunda 8.10 authorization values for %s", (resourceType, permissions) => {
+    expect(Spec.safeParse({
+      authorizations: [{ ownerType: "CLIENT", ownerId: "idac", resourceType, resourceId: "*", permissions }],
+    }).success).toBe(true);
+  });
+
   it("accepts the canonical example spec", () => {
     const result = Spec.safeParse({
       tenants: [

@@ -1,80 +1,15 @@
 import { z } from "zod";
+import { OwnerTypeEnum, PermissionTypeEnum, ResourceTypeEnum } from "@camunda8/orchestration-cluster-api";
 
-// Copied verbatim from node_modules/@camunda8/orchestration-cluster-api's shipped
-// .d.ts (OwnerTypeEnum / ResourceTypeEnum / PermissionTypeEnum). Re-check these
-// against the installed package whenever the pinned SDK version in package.json
-// changes - a drifted enum here would silently accept specs the live API rejects.
-
-export const OwnerType = z.enum(["USER", "CLIENT", "ROLE", "GROUP", "MAPPING_RULE", "UNSPECIFIED"]);
+// Use the pinned SDK's Camunda 8.10 enums directly so validation and export stay
+// aligned with the API, including new resource and permission types.
+export const OwnerType = z.enum(OwnerTypeEnum);
 export type OwnerType = z.infer<typeof OwnerType>;
 
-export const ResourceType = z.enum([
-  "AUDIT_LOG",
-  "AUTHORIZATION",
-  "BATCH",
-  "CLUSTER_VARIABLE",
-  "COMPONENT",
-  "DECISION_DEFINITION",
-  "DECISION_REQUIREMENTS_DEFINITION",
-  "DOCUMENT",
-  "EXPRESSION",
-  "GLOBAL_LISTENER",
-  "GROUP",
-  "MAPPING_RULE",
-  "MESSAGE",
-  "PROCESS_DEFINITION",
-  "RESOURCE",
-  "ROLE",
-  "SYSTEM",
-  "TENANT",
-  "USER",
-  "USER_TASK",
-]);
+export const ResourceType = z.enum(ResourceTypeEnum);
 export type ResourceType = z.infer<typeof ResourceType>;
 
-export const PermissionType = z.enum([
-  "ACCESS",
-  "CANCEL_PROCESS_INSTANCE",
-  "CLAIM",
-  "CLAIM_USER_TASK",
-  "COMPLETE",
-  "COMPLETE_USER_TASK",
-  "CREATE",
-  "CREATE_BATCH_OPERATION_CANCEL_PROCESS_INSTANCE",
-  "CREATE_BATCH_OPERATION_DELETE_DECISION_DEFINITION",
-  "CREATE_BATCH_OPERATION_DELETE_DECISION_INSTANCE",
-  "CREATE_BATCH_OPERATION_DELETE_PROCESS_DEFINITION",
-  "CREATE_BATCH_OPERATION_DELETE_PROCESS_INSTANCE",
-  "CREATE_BATCH_OPERATION_MIGRATE_PROCESS_INSTANCE",
-  "CREATE_BATCH_OPERATION_MODIFY_PROCESS_INSTANCE",
-  "CREATE_BATCH_OPERATION_RESOLVE_INCIDENT",
-  "CREATE_DECISION_INSTANCE",
-  "CREATE_PROCESS_INSTANCE",
-  "CREATE_TASK_LISTENER",
-  "DELETE",
-  "DELETE_DECISION_INSTANCE",
-  "DELETE_DRD",
-  "DELETE_FORM",
-  "DELETE_PROCESS",
-  "DELETE_PROCESS_INSTANCE",
-  "DELETE_RESOURCE",
-  "DELETE_TASK_LISTENER",
-  "EVALUATE",
-  "MODIFY_PROCESS_INSTANCE",
-  "READ",
-  "READ_DECISION_DEFINITION",
-  "READ_DECISION_INSTANCE",
-  "READ_JOB_METRIC",
-  "READ_PROCESS_DEFINITION",
-  "READ_PROCESS_INSTANCE",
-  "READ_USAGE_METRIC",
-  "READ_USER_TASK",
-  "READ_TASK_LISTENER",
-  "UPDATE",
-  "UPDATE_PROCESS_INSTANCE",
-  "UPDATE_USER_TASK",
-  "UPDATE_TASK_LISTENER",
-]);
+export const PermissionType = z.enum(PermissionTypeEnum);
 export type PermissionType = z.infer<typeof PermissionType>;
 
 // Entities that can own an authorization and are also declared as first-class

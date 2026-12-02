@@ -5,6 +5,35 @@ import { EMPTY_SPEC } from "../../src/spec/schema.js";
 import { currentState, emptyState } from "../fixtures/current-state.fixtures.js";
 
 describe("stateToSpec - basic entity mapping", () => {
+  it("round-trips Camunda 8.10 authorization values without drift", () => {
+    const current = currentState({
+      authorizations: [
+        {
+          authorizationKey: "secret-auth",
+          ownerId: "idac",
+          ownerType: "CLIENT",
+          resourceType: "SECRET",
+          resourceId: "*",
+          permissionTypes: ["READ", "REVEAL"],
+        },
+        {
+          authorizationKey: "batch-auth",
+          ownerId: "idac",
+          ownerType: "CLIENT",
+          resourceType: "BATCH",
+          resourceId: "*",
+          permissionTypes: ["CREATE_BATCH_OPERATION_SUSPEND_PROCESS_INSTANCE", "CREATE_BATCH_OPERATION_UPDATE_JOB"],
+        },
+      ],
+    });
+    const spec = stateToSpec(current);
+    expect(spec.authorizations).toHaveLength(2);
+    expect(spec.authorizations).toContainEqual({
+      ownerId: "idac", ownerType: "CLIENT", resourceType: "SECRET", resourceId: "*", permissions: ["READ", "REVEAL"],
+    });
+    expect(buildPlan(spec, current, "prune").actions).toEqual([]);
+  });
+
   it("maps one of each entity type with no relationships", () => {
     const current = currentState({
       tenants: [{ tenantId: "t1", name: "T1", description: "tenant desc" }],

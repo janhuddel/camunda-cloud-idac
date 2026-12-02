@@ -41,6 +41,21 @@ declare `connectors` in your spec just to assign clients to it); only
 deleting the role itself, mutating its authorizations, or the two
 `admin`-specific edges above are guarded.
 
+## Camunda compatibility
+
+This version targets **Camunda 8.10.x** using the pinned
+`@camunda8/orchestration-cluster-api` **10.4.2** SDK. SDK major 10 matches
+Camunda server minor 8.10; authorization resource and permission types are
+read directly from the SDK. Node.js **22 or newer** is required by the SDK;
+for development, use a current Node.js 22 or 24 LTS patch release. The YAML structure and `CAMUNDA_*` connection
+settings remain unchanged. Earlier cluster versions are not verified with
+this SDK and may not support all accepted resource/permission types.
+
+Before using `apply --prune` or `drop-all` after a cluster upgrade, run
+`ping`, `export`, and `plan` against a test cluster. Live-cluster compatibility
+(including the server's default roles) must be checked separately from the
+local typecheck and unit tests.
+
 ## Installation
 
 Set the `CAMUNDA_*` connection env vars first (OAuth client credentials for

@@ -73,10 +73,11 @@ uses `.strict()` deliberately — a typo'd key would otherwise be silently dropp
 and parse "successfully" while doing nothing. `EMPTY_SPEC` is the one exported,
 fully-empty `Spec` value (all five arrays `[]`); the `drop-all` CLI command diffs
 against it in `"prune"` mode as its "delete everything" target state. `OwnerType`/`ResourceType`/
-`PermissionType` enums are copied verbatim from the SDK's shipped `.d.ts`; re-check
-them against `node_modules/@camunda8/orchestration-cluster-api` whenever the pinned
-SDK version in `package.json` changes, since a drifted enum here would silently
-accept specs the live API rejects.
+`PermissionType` enums are derived directly from the SDK's exported enum objects
+via `z.enum()`, keeping validation and export aligned with the API. This project
+targets Camunda **8.10.x** using the pinned SDK **10.4.2** (SDK major 10 matches
+server minor 8.10). When upgrading the SDK, run typecheck, tests, and build, then
+verify against a test cluster, including its default roles, before using prune.
 
 The "container" entity is authoritative for its own relationships — e.g. a role
 declares its own `groups`/`mappingRules`; there's no reverse field on group or
